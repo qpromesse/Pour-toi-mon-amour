@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FOR LAURA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { 
+            background: url('https://media.giphy.com/media/beorHuw3tM7tcAFB0v/giphy.gif');
+            background-size: cover;
+            background-position: center;
+            font-family: 'Arial', sans-serif; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            margin: 0; 
+            overflow: hidden;
+            transition: background 0.5s ease;
+        }
+
+        .jumpscare {
+            position: fixed;
+            font-size: 6rem;
+            color: #d00000;
+            font-weight: 900;
+            z-index: 100;
+            text-shadow: 5px 5px 0px #000;
+            animation: popAndShake 4s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes popAndShake {
+            0% { transform: scale(0); opacity: 0; }
+            10% { transform: scale(1.5); opacity: 1; }
+            15%, 25%, 35%, 45%, 55%, 65%, 75% { transform: scale(1.1) rotate(10deg); }
+            20%, 30%, 40%, 50%, 60%, 70%, 80% { transform: scale(1.1) rotate(-10deg); }
+            90% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        .card { 
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 2.5rem; 
+            border-radius: 30px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
+            text-align: center;
+            animation: fadeIn 1s ease-in 4.2s forwards; 
+            opacity: 0;
+            width: 90%;
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        .meme-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        /* Styling for the small temporary pop-ups */
+        .temp-meme {
+            position: fixed;
+            width: 100px; /* Made it smaller */
+            height: 100px;
+            z-index: 5; 
+            border-radius: 10px;
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: popOut 0.2s ease-out;
+        }
+
+        @keyframes popOut {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        h1 { color: #ff4d6d; font-size: 1.8rem; margin-bottom: 30px; }
+
+        .btns { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            gap: 40px; 
+            height: 60px; 
+            position: relative; 
+        }
+        
+        button { 
+            padding: 15px 30px; 
+            font-size: 1.1rem; 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-weight: bold;
+            min-width: 100px;
+        }
+
+        #yes { background: #ff4d6d; color: white; transition: 0.3s; z-index: 11; }
+        #yes:hover { transform: scale(1.2); }
+        #no { background: #777; color: white; z-index: 12; transition: 0.1s; }
+    </style>
+</head>
+<body onclick="startMusic()">
+
+    <div class="jumpscare">LAAAURAAAAAAA!</div>
+
+    <div class="card">
+        <img src="https://pbs.twimg.com/media/GQsTcahWQAAzyEX.jpg" class="meme-img">
+        <h1 id="headline">Will you be my Valentine, Laura?</h1>
+        <div class="btns" id="btnContainer">
+            <button id="yes" onclick="accepted()">YES!</button>
+            <button id="no" onmouseover="moveNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        setTimeout(() => { document.body.style.background = "#fff0f3"; }, 4000);
+
+        const bgMusic = new Audio('bg-music.mp3');
+        bgMusic.loop = true;
+        bgMusic.volume = 0.2; 
+        let musicStarted = false;
+
+        function startMusic() {
+            if (!musicStarted) {
+                bgMusic.play().catch(e => {});
+                musicStarted = true;
+            }
+        }
+
+        const sounds = [
+            new Audio('sound1.mp3'),
+            new Audio('sound2.mp3'),
+            new Audio('sound3.mp3'),
+            new Audio('sound4.mp3'),
+            new Audio('sound5.mp3')
+        ];
+
+        const chaoticMemes = [
+            "https://media.tenor.com/79_uD_N6F70AAAAM/hamster-hamster-meme.gif",
+            "https://i.imgflip.com/8u6k3v.png",
+            "https://preview.redd.it/my-friend-keeps-sending-these-hamsters-as-v0-v8g04pmsq59d1.jpeg?auto=webp&s=60655458064d9526786a3d9377484d9356677987"
+        ];
+
+        function spawnMeme() {
+            // Remove any existing small memes first so it's only one at a time
+            const existing = document.querySelector('.temp-meme');
+            if (existing) existing.remove();
+
+            const img = document.createElement('img');
+            img.src = chaoticMemes[Math.floor(Math.random() * chaoticMemes.length)];
+            img.className = 'temp-meme';
+            
+            // Random Position (keeps them away from the edges slightly)
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 120);
+            img.style.left = x + 'px';
+            img.style.top = y + 'px';
+
+            document.body.appendChild(img);
+
+            // Disappear after 3 seconds
+            setTimeout(() => {
+                if (img) img.remove();
+            }, 3000);
+        }
+
+        function moveNo() {
+            startMusic();
+            
+            if (Math.random() < 0.40) {
+                const randomChoice = Math.floor(Math.random() * 5);
+                sounds[randomChoice].play();
+                spawnMeme(); 
+            }
+
+            const noBtn = document.getElementById('no');
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 100);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function accepted() {
+            // Stop the chaos and the music/sounds if you want, or just celebrate
+            const existing = document.querySelector('.temp-meme');
+            if (existing) existing.remove();
+
+            document.getElementById('headline').innerHTML = "BEST CHOICE EVER! ❤️<br><br>See you tonight!";
+            document.getElementById('btnContainer').innerHTML = "<div style='font-size:40px;'>✨💃🕺✨</div>";
+            document.body.style.background = "#ff4d6d";
+        }
+    </script>
+</body>
+</html>
